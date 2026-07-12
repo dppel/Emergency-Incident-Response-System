@@ -1,0 +1,59 @@
+@model Microsoft.AspNetCore.Identity.IdentityUser
+@{
+    ViewData["Title"] = "Επεξεργασία Χρήστη";
+}
+
+<h2>Επεξεργασία Χρήστη</h2>
+
+<form asp-action="Edit" method="post" class="mt-4" style="max-width: 500px;">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Όνομα Χρήστη / Email (Ανάγνωση μόνο)</label>
+        <input class="form-control bg-light" value="@Model.UserName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label for="fullName" class="form-label fw-bold">Ονοματεπώνυμο</label>
+        <input name="fullName" id="fullName" class="form-control" value="@ViewBag.UserFullName" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="role" class="form-label fw-bold">Ρόλος</label>
+        <select name="role" id="role" class="form-select">
+            @foreach (var role in ViewBag.Roles)
+            {
+                if (role == ViewBag.UserRole)
+                {
+                    <option value="@role" selected>@role</option>
+                }
+                else
+                {
+                    <option value="@role">@role</option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="newPassword" class="form-label fw-bold">Νέος Κωδικός Πρόσβασης (Προαιρετικά)</label>
+        <input name="newPassword" id="newPassword" type="password" class="form-control" placeholder="Αφήστε το κενό αν δεν επιθυμείτε αλλαγή" />
+        <small class="text-muted d-block mt-1">* Ελάχιστο μήκος: 4 χαρακτήρες. Απαιτείται τουλάχιστον ένα πεζό γράμμα (a-z).</small>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success shadow-sm">Αποθήκευση</button>
+    <a href="/Users" class="btn btn-secondary ms-2 shadow-sm">Ακύρωση</a>
+
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger mt-3" style="max-width: 500px;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}

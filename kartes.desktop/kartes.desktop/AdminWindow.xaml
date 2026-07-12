@@ -1,0 +1,370 @@
+<Window x:Class="Kartes.desktop.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Kartes.desktop"
+        Title="Πίνακας Ελέγχου Διαχειριστή" Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Window.Resources>
+        <local:PriorityToColorConverter x:Key="PriorityToColorConverter"/>
+
+        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#BDC3C7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34495E"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource DataGridBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="RowBackground" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource DataGridRowAltBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource TabHeaderBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{DynamicResource SidebarBackgroundBrush}" Grid.Column="0">
+            <Grid>
+                <StackPanel Margin="10,40,10,10">
+                    <TextBlock Text="KARTES ADMIN" Foreground="White" FontSize="24" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Margin="0,0,0,50"/>
+
+                    <Button Content="🏠 Επισκόπηση" Style="{StaticResource SidebarButtonStyle}" Click="ClearIncidentFilter_Click"/>
+                    <Button x:Name="btnUsers" Content="👥 Διαχείριση Χρηστών" Style="{StaticResource SidebarButtonStyle}" Click="ViewActiveUsers_Click"/>
+                    <Button Content="🚨 Λίστα Συμβάντων" Style="{StaticResource SidebarButtonStyle}" Click="ViewActiveIncidents_Click"/>
+                    <Button Content="🗺️ Προβολή Χάρτη" Style="{StaticResource SidebarButtonStyle}" Click="ViewMap_Click"/>
+                </StackPanel>
+
+                <Button Content="🚪 Αποσύνδεση" Background="#E74C3C" Foreground="White" 
+                        VerticalAlignment="Bottom" Margin="15,0,15,30" Padding="10" 
+                        FontWeight="Bold" BorderThickness="0" Click="Logout_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl x:Name="MainTabControl" Grid.Column="1" Background="Transparent" BorderThickness="0" TextElement.Foreground="{DynamicResource PrimaryTextBrush}">
+
+            <TabItem Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="40">
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="lblWelcome" Text="Καλώς ήρθατε στο Dashboard" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="btnSimulateIncident" Content="⚡ Προσομοίωση" FontSize="14" FontWeight="SemiBold" Padding="12,6" Background="#E74C3C" Foreground="White" BorderThickness="0" Cursor="Hand" Click="SimulateIncident_Click" Margin="0,0,15,0"/>
+                                <Button x:Name="btnThemeToggle" Content="🌙" FontSize="18" Padding="10,6" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="ThemeToggle_Click" ToolTip="Εναλλαγή Θέματος"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Alert / Notification Banner -->
+                        <Border x:Name="brdAlertBanner" CornerRadius="8" Padding="15" Margin="10,0,10,20" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="txtAlertIcon" Grid.Column="0" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtAlertMessage" Grid.Column="1" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </Grid>
+                        </Border>
+
+                        <UniformGrid Columns="2" Margin="0,0,0,30">
+                            <!-- Active Incidents Card -->
+                            <Border Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Margin="10" Padding="25" BorderThickness="0" Cursor="Hand" MouseLeftButtonDown="ActiveIncidentsCard_Click">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#7F8C8D" BlurRadius="15" Direction="270" ShadowDepth="2" Opacity="0.15"/>
+                                </Border.Effect>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="🚨 Ενεργά Συμβάντα" Foreground="{DynamicResource SubTextBrush}" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="txtActiveIncidentsCount" Text="0" FontSize="48" FontWeight="Bold" Foreground="#E67E22" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+ 
+                            <!-- Total Users Card -->
+                            <Border x:Name="cardUsers" Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Margin="10" Padding="25" BorderThickness="0" Cursor="Hand" MouseLeftButtonDown="TotalUsersCard_Click">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#7F8C8D" BlurRadius="15" Direction="270" ShadowDepth="2" Opacity="0.15"/>
+                                </Border.Effect>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="👥 Συνολικοί Χρήστες" Foreground="{DynamicResource SubTextBrush}" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="txtActiveUsersCount" Text="0" FontSize="48" FontWeight="Bold" Foreground="#2980B9" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </UniformGrid>
+                        
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Column 0: Priority distribution indicators -->
+                            <Border Grid.Column="0" Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Margin="10" Padding="25" BorderThickness="0">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#7F8C8D" BlurRadius="15" Direction="270" ShadowDepth="2" Opacity="0.15"/>
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="📊 Κατανομή Προτεραιότητας" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,20"/>
+                                    
+                                    <!-- High Priority Row -->
+                                    <TextBlock Text="Υψηλή Προτεραιότητα" FontSize="13" Foreground="{DynamicResource SubTextBrush}" Margin="0,5,0,2"/>
+                                    <Grid Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ProgressBar Value="{Binding HighPriorityPercent, RelativeSource={RelativeSource AncestorType=Window}}" Height="12" Foreground="#E74C3C" Background="#FADBD8" BorderThickness="0"/>
+                                        <TextBlock Grid.Column="1" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0} ({1}%)">
+                                                    <Binding Path="HighPriorityCount" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                    <Binding Path="HighPriorityPercent" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+
+                                    <!-- Medium Priority Row -->
+                                    <TextBlock Text="Μεσαία Προτεραιότητα" FontSize="13" Foreground="{DynamicResource SubTextBrush}" Margin="0,5,0,2"/>
+                                    <Grid Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ProgressBar Value="{Binding MediumPriorityPercent, RelativeSource={RelativeSource AncestorType=Window}}" Height="12" Foreground="#F39C12" Background="#FDEBD0" BorderThickness="0"/>
+                                        <TextBlock Grid.Column="1" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0} ({1}%)">
+                                                    <Binding Path="MediumPriorityCount" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                    <Binding Path="MediumPriorityPercent" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+
+                                    <!-- Low Priority Row -->
+                                    <TextBlock Text="Χαμηλή Προτεραιότητα" FontSize="13" Foreground="{DynamicResource SubTextBrush}" Margin="0,5,0,2"/>
+                                    <Grid Margin="0,0,0,5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ProgressBar Value="{Binding LowPriorityPercent, RelativeSource={RelativeSource AncestorType=Window}}" Height="12" Foreground="#2ECC71" Background="#D4EFDF" BorderThickness="0"/>
+                                        <TextBlock Grid.Column="1" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0} ({1}%)">
+                                                    <Binding Path="LowPriorityCount" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                    <Binding Path="LowPriorityPercent" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Column 1: Municipalities Bar Chart -->
+                            <Border Grid.Column="1" Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Margin="10" Padding="25" BorderThickness="0">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#7F8C8D" BlurRadius="15" Direction="270" ShadowDepth="2" Opacity="0.15"/>
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="📈 Συμβάντα ανά Δήμο (Top 5)" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,20"/>
+                                    <ItemsControl x:Name="icMunicipalChart" Height="200">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="5" Rows="1"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid VerticalAlignment="Bottom" Height="200">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Border Grid.Row="0" Width="36" VerticalAlignment="Bottom" CornerRadius="6,6,0,0" Height="{Binding BarHeight}" ToolTip="{Binding Count}">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Color="#3498DB" Offset="0.0"/>
+                                                                <GradientStop Color="#1F618D" Offset="1.0"/>
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Text="{Binding Count}" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,4,0,0"/>
+                                                    </Border>
+                                                    <TextBlock Grid.Row="1" Text="{Binding Key}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SubTextBrush}" HorizontalAlignment="Center" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" MaxWidth="80"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Visibility="Collapsed">
+                <Grid Margin="30">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <TextBlock Text="👥 Διαχείριση Χρηστών" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                        <Button Content="+ Προσθήκη Χρήστη" Margin="30,0,0,0" Padding="15,8" Background="#27AE60" Foreground="White" BorderThickness="0" Click="AddUser_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="dgUsers" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" BorderBrush="{DynamicResource BorderBrush}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding PersistentId}" Width="80"/>
+                            <DataGridTextColumn Header="Ονοματεπώνυμο" Binding="{Binding FullName}" Width="200"/>
+                            <DataGridTextColumn Header="Email Χρήστη" Binding="{Binding Email}" Width="*"/>
+                            <DataGridTextColumn Header="Ρόλος" Binding="{Binding Role}" Width="120"/>
+                            <DataGridTemplateColumn x:Name="colUserActions" Header="Ενέργειες" Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="✏️" Margin="5,0" Padding="8,2" Click="EditUser_Click" ToolTip="Επεξεργασία"/>
+                                            <Button Content="🗑️" Margin="5,0" Padding="8,2" Click="DeleteUser_Click" ToolTip="Διαγραφή"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Visibility="Collapsed">
+                <Grid Margin="30">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20" VerticalAlignment="Center">
+                        <TextBlock Text="🚨 Λίστα Συμβάντων" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <Button x:Name="btnAddIncident" Content="+ Νέο Συμβάν" Padding="15,8" Background="#2980B9" Foreground="White" BorderThickness="0" Click="AddIncident_Click" Margin="0,0,20,0"/>
+                        <Button Content="📊 Εξαγωγή σε CSV" Padding="15,8" Background="#27AE60" Foreground="White" BorderThickness="0" Click="ExportCSV_Click" Margin="0,0,20,0"/>
+                        
+                        <Label Content="Αναζήτηση Οδού:" VerticalAlignment="Center" Margin="10,0,5,0" FontWeight="SemiBold"/>
+                        <TextBox x:Name="txtSearchStreet" Width="150" Height="28" VerticalContentAlignment="Center" TextChanged="FilterField_Changed"/>
+                        
+                        <Label Content="Προτεραιότητα:" VerticalAlignment="Center" Margin="15,0,5,0" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cmbFilterPriority" Width="100" Height="28" VerticalContentAlignment="Center" SelectionChanged="FilterField_Changed">
+                            <ComboBoxItem Content="Όλα" IsSelected="True"/>
+                            <ComboBoxItem Content="Υψηλή"/>
+                            <ComboBoxItem Content="Μεσαία"/>
+                            <ComboBoxItem Content="Χαμηλή"/>
+                        </ComboBox>
+                        
+                        <Label Content="Κατάσταση:" VerticalAlignment="Center" Margin="15,0,5,0" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cmbFilterStatus" Width="110" Height="28" VerticalContentAlignment="Center" SelectionChanged="FilterField_Changed">
+                            <ComboBoxItem Content="Όλα" IsSelected="True"/>
+                            <ComboBoxItem Content="Ενεργό"/>
+                            <ComboBoxItem Content="Σε Εξέλιξη"/>
+                            <ComboBoxItem Content="Ολοκληρώθηκε"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <DataGrid x:Name="dgIncidents" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" BorderBrush="{DynamicResource BorderBrush}" SelectionChanged="dgIncidents_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ημερομηνία" Binding="{Binding Date, StringFormat=dd/MM/yyyy HH:mm}" Width="150"/>
+                            <DataGridTextColumn Header="Οδός" Binding="{Binding Street}" Width="*"/>
+                            <DataGridTextColumn Header="Τύπος" Binding="{Binding EventType}" Width="150"/>
+                            <DataGridTemplateColumn Header="Προτεραιότητα" Width="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Priority}" 
+                                                   Foreground="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}" 
+                                                   FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="colIncidentActions" Header="Ενέργειες" Width="160">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="✏️" Margin="5,0" Padding="8,2" Click="EditIncident_Click" ToolTip="Επεξεργασία"/>
+                                            <Button Content="🗑️" Margin="5,0" Padding="8,2" Click="DeleteIncident_Click" ToolTip="Διαγραφή"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Visibility="Collapsed">
+                <Grid Margin="15">
+                    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="2" CornerRadius="15" ClipToBounds="True">
+                        <Grid x:Name="MapContainer" Background="{DynamicResource WindowBackgroundBrush}">
+                            <TextBlock Text="Φόρτωση Χάρτη..." VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource SubTextBrush}"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,106 @@
+<Window x:Class="Kartes.desktop.IncidentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Διαχείριση Συμβάντος" Height="650" Width="450" 
+        WindowStartupLocation="CenterScreen" Background="#F4F7F6">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25">
+            <TextBlock x:Name="lblTitle" Text="Καταχώρηση Νέου Συμβάντος" 
+                       FontSize="22" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+            <Label Content="Τύπος Συμβάντος:" FontWeight="SemiBold"/>
+            <ComboBox x:Name="cmbType" Margin="0,5,0,15" Height="35" VerticalContentAlignment="Center">
+                <ComboBoxItem Content="Κλοπή / Διάρρηξη" IsSelected="True"/>
+                <ComboBoxItem Content="Ληστεία"/>
+                <ComboBoxItem Content="Βανδαλισμός / Φθορές"/>
+                <ComboBoxItem Content="Σωματική Βλάβη / Συμπλοκή"/>
+                <ComboBoxItem Content="Διατάραξη Κοινής Ησυχίας"/>
+                <ComboBoxItem Content="Ύποπτη Δραστηριότητα"/>
+                <ComboBoxItem Content="Τροχαίο Ατύχημα"/>
+                <ComboBoxItem Content="Πυρκαγιά"/>
+                <ComboBoxItem Content="Πλημμύρα / Φυσική Καταστροφή"/>
+                <ComboBoxItem Content="Υγειονομικό Περιστατικό / Πρώτες Βοήθειες"/>
+                <ComboBoxItem Content="Άλλο"/>
+            </ComboBox>
+
+            <Label Content="Τοποθεσία Συμβάντος:" FontWeight="SemiBold"/>
+            <UniformGrid Columns="3" Margin="0,5,0,10">
+                <StackPanel Margin="0,0,5,0">
+                    <Label Content="Οδός / Αριθμός:" FontSize="11"/>
+                    <TextBox x:Name="txtStreet" Height="35" VerticalContentAlignment="Center" 
+                             ToolTip="π.χ. Τσιμισκή 10"/>
+                </StackPanel>
+
+                <StackPanel Margin="5,0,5,0">
+                    <Label Content="Περιοχή / Δήμος:" FontSize="11"/>
+                    <ComboBox x:Name="cmbArea" Height="35" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="Θεσσαλονίκη" IsSelected="True"/>
+                        <ComboBoxItem Content="Καλαμαριά"/>
+                        <ComboBoxItem Content="Εύοσμος"/>
+                        <ComboBoxItem Content="Κορδελιό"/>
+                        <ComboBoxItem Content="Αμπελόκηποι"/>
+                        <ComboBoxItem Content="Μενεμένη"/>
+                        <ComboBoxItem Content="Ευκαρπία"/>
+                        <ComboBoxItem Content="Σταυρούπολη"/>
+                        <ComboBoxItem Content="Πολίχνη"/>
+                        <ComboBoxItem Content="Συκιές"/>
+                        <ComboBoxItem Content="Νεάπολη"/>
+                        <ComboBoxItem Content="Πεύκα"/>
+                        <ComboBoxItem Content="Πυλαία"/>
+                        <ComboBoxItem Content="Πανόραμα"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Margin="5,0,0,0">
+                    <Label Content="Τ.Κ.:" FontSize="11"/>
+                    <TextBox x:Name="txtZipCode" Height="35" VerticalContentAlignment="Center" MaxLength="5"
+                             ToolTip="Ταχυδρομικός Κώδικας"/>
+                </StackPanel>
+            </UniformGrid>
+
+            <Button Content="🔍 Εμφάνιση στον Χάρτη" Click="ShowOnMap_Click" 
+                    Background="#3498DB" Foreground="White" Height="40" Margin="0,5,0,15"
+                    BorderThickness="0" FontWeight="Bold">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Label Content="Περιγραφή:" FontWeight="SemiBold"/>
+            <TextBox x:Name="txtDescription" Margin="0,5,0,15" Height="100" 
+                     TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="5"/>
+
+            <UniformGrid Columns="2">
+                <StackPanel Margin="0,0,10,0">
+                    <Label Content="Προτεραιότητα:" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbPriority" Height="35" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="Υψηλή"/>
+                        <ComboBoxItem Content="Μεσαία" IsSelected="True"/>
+                        <ComboBoxItem Content="Χαμηλή"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Margin="10,0,0,0">
+                    <Label Content="Κατάσταση:" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbStatus" Height="35" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="Ενεργό" IsSelected="True"/>
+                        <ComboBoxItem Content="Σε Εξέλιξη"/>
+                        <ComboBoxItem Content="Ολοκληρώθηκε"/>
+                    </ComboBox>
+                </StackPanel>
+            </UniformGrid>
+
+            <Button Content="Αποθήκευση Συμβάντος" Click="Save_Click" 
+                    Margin="0,30,0,10" Height="50" FontSize="16" FontWeight="Bold"
+                    Background="#27AE60" Foreground="White" BorderThickness="0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

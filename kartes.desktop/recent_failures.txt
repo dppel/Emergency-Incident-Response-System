@@ -1,0 +1,147 @@
+Total failures: 15
+
+--- FAILURE 1 ---
+TIMESTAMP: 2026-06-02 11:36:49
+INPUT HIERARCHICAL QUERY:
+  Level 1: Sm;yrn, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 2: Sm;yrn, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 3: Sm;yrn, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 2 ---
+TIMESTAMP: 2026-06-02 11:36:50
+INPUT HIERARCHICAL QUERY:
+  Level 1: σ, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 2: σ, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 3: σ, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 3 ---
+TIMESTAMP: 2026-06-02 11:36:52
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμ, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 2: Σμ, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 3: Σμ, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 4 ---
+TIMESTAMP: 2026-06-02 11:36:53
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμύρνης, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 2: Σμύρνης, Θεσσαλονίκη, Δήμος Θεσσαλονίκης, Ελλάδα
+  Level 3: Σμύρνης, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+REJECTED CANDIDATES (6):
+  - Reject: District mismatch 'κορδελιο - ευοσμος' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,65506, 22,89982)
+  - Reject: District mismatch 'νεαπολη - συκιες' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,64999, 22,95034)
+  - Reject: District mismatch 'παυλος μελας (ευκαρπια)' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,67271, 22,92836)
+  - Reject: District mismatch 'καλαμαρια' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,58835, 22,97451)
+  - Reject: Distance to municipality center > 1 km (1,84 km) for street 'Σμύρνης' at (40,63487, 22,96094)
+  - Reject: Distance to municipality center > 1 km (2,35 km) for street 'Σμύρνης' at (40,64137, 22,96356)
+
+--- FAILURE 5 ---
+TIMESTAMP: 2026-06-02 11:43:21
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Σμ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Σμ, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 6 ---
+TIMESTAMP: 2026-06-02 11:43:22
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμύρνης, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Σμύρνης, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Σμύρνης, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+REJECTED CANDIDATES (6):
+  - Reject: District mismatch 'κορδελιο - ευοσμος' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,65506, 22,89982)
+  - Reject: District mismatch 'νεαπολη - συκιες' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,64999, 22,95034)
+  - Reject: District mismatch 'παυλος μελας (ευκαρπια)' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,67271, 22,92836)
+  - Reject: District mismatch 'καλαμαρια' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,58835, 22,97451)
+  - Reject: Distance to municipality center > 1 km (1,84 km) for street 'Σμύρνης' at (40,63487, 22,96094)
+  - Reject: Distance to municipality center > 1 km (2,35 km) for street 'Σμύρνης' at (40,64137, 22,96356)
+
+--- FAILURE 7 ---
+TIMESTAMP: 2026-06-02 11:43:37
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Σμ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Σμ, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 8 ---
+TIMESTAMP: 2026-06-02 11:43:38
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμύρνης, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Σμύρνης, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Σμύρνης, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+REJECTED CANDIDATES (6):
+  - Reject: District mismatch 'κορδελιο - ευοσμος' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,65506, 22,89982)
+  - Reject: District mismatch 'νεαπολη - συκιες' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,64999, 22,95034)
+  - Reject: District mismatch 'παυλος μελας (ευκαρπια)' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,67271, 22,92836)
+  - Reject: District mismatch 'καλαμαρια' != 'θεσσαλονικη' for street 'Σμύρνης' at (40,58835, 22,97451)
+  - Reject: Distance to municipality center > 1 km (1,84 km) for street 'Σμύρνης' at (40,63487, 22,96094)
+  - Reject: Distance to municipality center > 1 km (2,35 km) for street 'Σμύρνης' at (40,64137, 22,96356)
+
+--- FAILURE 9 ---
+TIMESTAMP: 2026-06-02 12:22:02
+INPUT HIERARCHICAL QUERY:
+  Level 1: Σμύνρ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Σμύνρ, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Σμύνρ, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 10 ---
+TIMESTAMP: 2026-06-02 12:32:39
+INPUT HIERARCHICAL QUERY:
+  Level 1: sS, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: sS, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: sS, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 11 ---
+TIMESTAMP: 2026-06-02 12:33:18
+INPUT HIERARCHICAL QUERY:
+  Level 1: S, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: S, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: S, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+REJECTED CANDIDATES (3):
+  - Reject: Municipality mismatch 'Παύλος Μελάς' != 'Θεσσαλονίκη' for street 'Perasma Diomidi - Efstathias Patriki' at (40,67345, 22,92813)
+  - Reject: Municipality mismatch 'Καλαμαριά' != 'Θεσσαλονίκη' for street 'Christou Andreadi' at (40,57795, 22,96028)
+  - Reject: Municipality mismatch 'Καλαμαριά' != 'Θεσσαλονίκη' for street 'Lydias' at (40,59046, 22,97871)
+
+--- FAILURE 12 ---
+TIMESTAMP: 2026-06-02 12:33:20
+INPUT HIERARCHICAL QUERY:
+  Level 1: Smyrni, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Smyrni, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Smyrni, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 13 ---
+TIMESTAMP: 2026-06-02 12:33:20
+INPUT HIERARCHICAL QUERY:
+  Level 1: Smyrnis, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 2: Smyrnis, Θεσσαλονίκη, Θεσσαλονίκη, Ελλάδα
+  Level 3: Smyrnis, Θεσσαλονίκη
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 14 ---
+TIMESTAMP: 2026-06-02 12:33:23
+INPUT HIERARCHICAL QUERY:
+  Level 1: Smyrnis, Καλαμαριά, Καλαμαριά, Ελλάδα
+  Level 2: Smyrnis, Καλαμαριά, Καλαμαριά, Ελλάδα
+  Level 3: Smyrnis, Καλαμαριά
+SELECTED RESULT: None (Strict Local Search Failed)
+
+--- FAILURE 15 ---
+TIMESTAMP: 2026-06-02 12:33:24
+INPUT HIERARCHICAL QUERY:
+  Level 1: Smyrnis, Εύοσμος, Κορδελιό - Εύοσμος, Ελλάδα
+  Level 2: Smyrnis, Εύοσμος, Κορδελιό - Εύοσμος, Ελλάδα
+  Level 3: Smyrnis, Εύοσμος
+SELECTED RESULT: None (Strict Local Search Failed)
+

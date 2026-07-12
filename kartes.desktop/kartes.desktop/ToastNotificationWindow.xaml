@@ -1,0 +1,26 @@
+<Window x:Class="Kartes.desktop.ToastNotificationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ειδοποίηση Συμβάντος" Height="140" Width="320"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" Topmost="True" WindowStartupLocation="Manual">
+    <Border Background="#2D3748" CornerRadius="12" BorderThickness="2" BorderBrush="#E53E3E" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" Color="Black" Opacity="0.4" ShadowDepth="4"/>
+        </Border.Effect>
+        <Grid Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Text="🚨" FontSize="36" VerticalAlignment="Center" Margin="0,0,15,0"/>
+            
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="ΝΕΟ ΚΡΙΣΙΜΟ ΣΥΜΒΑΝ!" FontSize="12" FontWeight="Bold" Foreground="#E53E3E"/>
+                <TextBlock x:Name="lblType" Text="Τύπος: Ληστεία" FontSize="15" FontWeight="SemiBold" Foreground="White" Margin="0,4,0,2"/>
+                <TextBlock x:Name="lblLocation" Text="Οδός: Τσιμισκή 45" FontSize="13" Foreground="#CBD5E0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

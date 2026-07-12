@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../kartes.desktop/kartes.desktop/kartes.desktop.csproj" />
+  <Project Path="Kartes/Kartes.csproj" />
+</Solution>

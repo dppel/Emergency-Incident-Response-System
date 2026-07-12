@@ -1,0 +1,33 @@
+﻿<Window x:Class="Kartes.desktop.UserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Διαχείριση Χρήστη" Height="450" Width="350" 
+        WindowStartupLocation="CenterOwner" Background="#F4F7F6">
+
+    <StackPanel Margin="25">
+        <TextBlock x:Name="lblTitle" Text="Προσθήκη Νέου Χρήστη" 
+                   FontSize="20" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <Label Content="Email Χρήστη:" FontWeight="SemiBold"/>
+        <TextBox x:Name="txtEmail" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+
+        <Label Content="Κωδικός Πρόσβασης:" FontWeight="SemiBold"/>
+        <PasswordBox x:Name="txtPassword" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+
+        <Label Content="Ρόλος:" FontWeight="SemiBold"/>
+        <ComboBox x:Name="cmbRole" Height="35" Margin="0,5,0,25" VerticalContentAlignment="Center">
+            <ComboBoxItem Content="User" IsSelected="True"/>
+            <ComboBoxItem Content="Staff"/>
+            <ComboBoxItem Content="Moderator"/>
+        </ComboBox>
+
+        <Button Content="Αποθήκευση" Click="SaveUser_Click" 
+                Height="45" Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="8"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </StackPanel>
+</Window>

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Δημιουργία Χρήστη";
+}
+
+<h2>Δημιουργία Χρήστη</h2>
+
+<form asp-action="Create" method="post" class="mt-4" style="max-width: 500px;">
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Ονοματεπώνυμο</label>
+        <input name="fullName" class="form-control" placeholder="π.χ. Ιωάννης Παπαδόπουλος" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Όνομα Χρήστη / Email</label>
+        <input name="username" class="form-control" placeholder="π.χ. user@test.com" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Κωδικός Πρόσβασης</label>
+        <input name="password" type="password" class="form-control" required />
+        <small class="text-muted d-block mt-1">* Ελάχιστο μήκος: 4 χαρακτήρες. Απαιτείται τουλάχιστον ένα πεζό γράμμα (a-z).</small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Ρόλος</label>
+        <select name="role" class="form-select">
+            @foreach (var role in ViewBag.Roles)
+            {
+                <option value="@role">@role</option>
+            }
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success shadow-sm">Δημιουργία</button>
+    <a href="/Users" class="btn btn-secondary ms-2 shadow-sm">Ακύρωση</a>
+
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="text-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}

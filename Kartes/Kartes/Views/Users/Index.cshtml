@@ -1,0 +1,63 @@
+@model List<Kartes.Controllers.UserMvcViewModel>
+@{
+    ViewData["Title"] = "Διαχείριση Χρηστών";
+}
+
+<h2>Χρήστες</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger shadow-sm">@TempData["ErrorMessage"]</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a href="/Users/Create" class="btn btn-primary shadow-sm">+ Δημιουργία Χρήστη</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p>Δεν βρέθηκαν χρήστες.</p>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-striped align-middle bg-white mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Ονοματεπώνυμο</th>
+                    <th>Όνομα Χρήστη / Email</th>
+                    <th>Ρόλος</th>
+                    <th class="text-end">Ενέργειες</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td class="text-secondary small">@user.PersistentId</td>
+                        <td class="fw-bold text-dark">@user.FullName</td>
+                        <td class="fw-semibold text-dark">@user.Username</td>
+                        <td>
+                            <span class="badge @(user.Role == "Admin" ? "bg-danger" : (user.Role == "Manager" ? "bg-warning text-dark" : "bg-success"))">
+                                @user.Role
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/Users/Edit/@user.Id" class="btn btn-warning btn-sm me-1">Επεξεργασία</a>
+
+                            <form asp-action="Delete" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Είστε σίγουροι ότι θέλετε να διαγράψετε αυτόν τον χρήστη;');">
+                                    Διαγραφή
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

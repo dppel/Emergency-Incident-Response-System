@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Backgrounds -->
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F7F6"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="White"/>
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#2C3E50"/>
+    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#2C3E50"/>
+    <SolidColorBrush x:Key="DataGridBackgroundBrush" Color="White"/>
+    <SolidColorBrush x:Key="DataGridRowAltBackgroundBrush" Color="#F8F9FA"/>
+    <SolidColorBrush x:Key="TabHeaderBackgroundBrush" Color="#ECEFF1"/>
+
+    <!-- Texts -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#2C3E50"/>
+    <SolidColorBrush x:Key="SubTextBrush" Color="#7F8C8D"/>
+    <SolidColorBrush x:Key="LightTextBrush" Color="White"/>
+    <SolidColorBrush x:Key="LabelTextBrush" Color="#2C3E50"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#D1D8E0"/>
+
+    <!-- Interactive / Status -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#3498DB"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#2980B9"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#27AE60"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#E67E22"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#E74C3C"/>
+</ResourceDictionary>

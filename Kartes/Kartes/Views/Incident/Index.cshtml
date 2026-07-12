@@ -1,0 +1,279 @@
+@model List<Incident>
+
+<!-- Leaflet Plugins CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+
+<h2>Συμβάντα</h2>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Operator") || User.IsInRole("Master"))
+{
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="/Incident/Create" class="btn btn-primary shadow-sm">+ Νέο Συμβάν</a>
+    </div>
+}
+
+<!-- Map Container -->
+<div class="card shadow-sm mb-4 border-0">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+        <h5 class="mb-0 fw-bold">🗺️ Χάρτης Συμβάντων & Ανάλυση Hotspots</h5>
+        <button id="toggleHeatmap" class="btn btn-outline-light btn-sm fw-semibold">Ενεργοποίηση Heatmap</button>
+    </div>
+    <div class="card-body p-0">
+        <div id="incidentMap" style="height: 450px; width: 100%; min-height: 300px;"></div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4 bg-light shadow-sm border-0">
+    <div class="row align-items-end g-3">
+        <div class="col-md-4">
+            <label for="webSearchStreet" class="form-label fw-bold text-secondary">Αναζήτηση Οδού</label>
+            <input type="text" id="webSearchStreet" class="form-control" placeholder="π.χ. Τσιμισκή" />
+        </div>
+        <div class="col-md-4">
+            <label for="webFilterPriority" class="form-label fw-bold text-secondary">Προτεραιότητα</label>
+            <select id="webFilterPriority" class="form-select">
+                <option value="Όλα">Όλα</option>
+                <option value="Υψηλή">Υψηλή</option>
+                <option value="Μεσαία">Μεσαία</option>
+                <option value="Χαμηλή">Χαμηλή</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="webFilterStatus" class="form-label fw-bold text-secondary">Κατάσταση</label>
+            <select id="webFilterStatus" class="form-select">
+                <option value="Όλα">Όλα</option>
+                <option value="Ενεργό">Ενεργό</option>
+                <option value="Σε Εξέλιξη">Σε Εξέλιξη</option>
+                <option value="Ολοκληρώθηκε">Ολοκληρώθηκε</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p>Δεν υπάρχουν ακόμη συμβάντα.</p>
+}
+else
+{
+    <div class="table-responsive shadow-sm rounded mb-5">
+        <table class="table table-hover table-striped align-middle bg-white mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ημερομηνία</th>
+                    <th>Οδός</th>
+                    <th>Είδος Συμβάντος</th>
+                    <th>Προτεραιότητα</th>
+                    <th>Κατάσταση</th>
+                    <th>Αστυνομικό Τμήμα</th>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Operator") || User.IsInRole("Master"))
+                    {
+                        <th class="text-end">Ενέργειες</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var i in Model)
+                {
+                    <tr class="incident-row" data-street="@i.Street" data-priority="@i.Priority" data-status="@i.Status">
+                        <td>@i.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@i.Street @i.Number</td>
+                        <td>@i.EventType</td>
+                        <td>
+                            <span class="badge @(i.Priority == "Υψηλή" ? "bg-danger" : (i.Priority == "Μεσαία" ? "bg-warning text-dark" : "bg-success"))">
+                                @i.Priority
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge @(i.Status == "Ενεργό" ? "bg-primary" : (i.Status == "Σε Εξέλιξη" ? "bg-info text-dark" : "bg-secondary"))">
+                                @i.Status
+                            </span>
+                        </td>
+                        <td>@i.PoliceDepartment</td>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Operator") || User.IsInRole("Master"))
+                        {
+                            <td class="text-end">
+                                <a href="/Incident/Edit/@i.Id" class="btn btn-warning btn-sm me-1">Επεξεργασία</a>
+
+                                <form asp-action="Delete" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@i.Id" />
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Είστε σίγουροι;');">
+                                        Διαγραφή
+                                    </button>
+                                </form>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <!-- Leaflet Plugins JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Raw incidents data from model
+            const incidentsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(i => new {
+                i.Latitude,
+                i.Longitude,
+                i.EventType,
+                i.Street,
+                i.Number,
+                i.Priority,
+                i.Status,
+                i.Description
+            })));
+
+            // 1. Initialize Map
+            const map = L.map('incidentMap').setView([40.6401, 22.9444], 13);
+
+            L.tileLayer('/map-tiles/{z}/{x}/{y}.png', {
+                attribution: '&copy; Local Offline Maps'
+            }).addTo(map);
+
+            // Filter valid coordinates
+            const validIncidents = incidentsData.filter(i => i.Latitude !== 0 && i.Longitude !== 0);
+
+            // 2. Setup Marker Clustering
+            const markers = L.markerClusterGroup();
+            
+            validIncidents.forEach(inc => {
+                // Επιλογή χρώματος βάσει προτεραιότητας
+                let markerColor = "#7F8C8D"; // Γκρι προεπιλογή
+                if (inc.Priority === "Υψηλή") {
+                    markerColor = "#E74C3C"; // Κόκκινο
+                } else if (inc.Priority === "Μεσαία") {
+                    markerColor = "#F39C12"; // Πορτοκαλί
+                } else if (inc.Priority === "Χαμηλή") {
+                    markerColor = "#2ECC71"; // Πράσινο
+                }
+
+                // Δημιουργία κυκλικού marker (dot)
+                const marker = L.circleMarker([inc.Latitude, inc.Longitude], {
+                    radius: 8,
+                    fillColor: markerColor,
+                    color: "#FFFFFF",
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.85
+                });
+
+                marker.bindPopup(`
+                    <div style="font-family: sans-serif;">
+                        <h6 class="fw-bold mb-1">${inc.EventType}</h6>
+                        <p class="mb-1 text-muted" style="font-size: 0.9em;">${inc.Street} ${inc.Number || ''}</p>
+                        <hr class="my-1">
+                        <span class="badge ${inc.Priority === 'Υψηλή' ? 'bg-danger' : (inc.Priority === 'Μεσαία' ? 'bg-warning text-dark' : 'bg-success')}">${inc.Priority}</span>
+                        <span class="badge ${inc.Status === 'Ενεργό' ? 'bg-primary' : (inc.Status === 'Σε Εξέλιξη' ? 'bg-info text-dark' : 'bg-secondary')}">${inc.Status}</span>
+                        ${inc.Description ? `<p class="mt-2 mb-0" style="font-size: 0.85em; max-height: 60px; overflow-y: auto;">${inc.Description}</p>` : ''}
+                    </div>
+                `);
+
+                // Άνοιγμα pop-up στο hover και κλείσιμο στο mouseout
+                marker.on('mouseover', function (e) {
+                    this.openPopup();
+                });
+                marker.on('mouseout', function (e) {
+                    this.closePopup();
+                });
+
+                markers.addLayer(marker);
+            });
+            map.addLayer(markers);
+
+            // Center map to centroid if incidents exist
+            if (validIncidents.length > 0) {
+                const lats = validIncidents.map(i => i.Latitude);
+                const lngs = validIncidents.map(i => i.Longitude);
+                const avgLat = lats.reduce((a, b) => a + b, 0) / lats.length;
+                const avgLng = lngs.reduce((a, b) => a + b, 0) / lngs.length;
+                map.setView([avgLat, avgLng], 13);
+            }
+
+            // 3. Setup Heatmap Layer
+            const heatPoints = validIncidents.map(inc => {
+                let intensity = 0.4;
+                if (inc.Priority === "Υψηλή") intensity = 1.0;
+                else if (inc.Priority === "Μεσαία") intensity = 0.7;
+                return [inc.Latitude, inc.Longitude, intensity];
+            });
+            const heatLayer = L.heatLayer(heatPoints, { radius: 25, blur: 15 });
+
+            // Toggle Heatmap button logic
+            let heatmapActive = false;
+            const toggleBtn = document.getElementById("toggleHeatmap");
+            toggleBtn.addEventListener("click", function () {
+                heatmapActive = !heatmapActive;
+                if (heatmapActive) {
+                    map.removeLayer(markers);
+                    map.addLayer(heatLayer);
+                    toggleBtn.textContent = "Ενεργοποίηση Markers";
+                    toggleBtn.classList.replace("btn-outline-light", "btn-warning");
+                    toggleBtn.classList.add("text-dark");
+                } else {
+                    map.removeLayer(heatLayer);
+                    map.addLayer(markers);
+                    toggleBtn.textContent = "Ενεργοποίηση Heatmap";
+                    toggleBtn.classList.replace("btn-warning", "btn-outline-light");
+                    toggleBtn.classList.remove("text-dark");
+                }
+            });
+
+            // 4. Grid Filter Logic
+            const searchStreet = document.getElementById("webSearchStreet");
+            const filterPriority = document.getElementById("webFilterPriority");
+            const filterStatus = document.getElementById("webFilterStatus");
+            const rows = document.querySelectorAll(".incident-row");
+
+            function filterTable() {
+                const streetVal = searchStreet.value.toLowerCase().trim();
+                const priorityVal = filterPriority.value;
+                const statusVal = filterStatus.value;
+
+                rows.forEach(row => {
+                    const rowStreet = (row.getAttribute("data-street") || "").toLowerCase();
+                    const rowPriority = row.getAttribute("data-priority") || "";
+                    const rowStatus = row.getAttribute("data-status") || "";
+
+                    let matchesStreet = true;
+                    if (streetVal !== "") {
+                        try {
+                            const regex = new RegExp(streetVal, 'i');
+                            matchesStreet = regex.test(rowStreet);
+                        } catch (e) {
+                            matchesStreet = rowStreet.includes(streetVal);
+                        }
+                    }
+
+                    let matchesPriority = true;
+                    if (priorityVal !== "Όλα") {
+                        matchesPriority = (rowPriority === priorityVal);
+                    }
+
+                    let matchesStatus = true;
+                    if (statusVal !== "Όλα") {
+                        matchesStatus = (rowStatus === statusVal);
+                    }
+
+                    if (matchesStreet && matchesPriority && matchesStatus) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            }
+
+            searchStreet.addEventListener("input", filterTable);
+            filterPriority.addEventListener("change", filterTable);
+            filterStatus.addEventListener("change", filterTable);
+        });
+    </script>
+}

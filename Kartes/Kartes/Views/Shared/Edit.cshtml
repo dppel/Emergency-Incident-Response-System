@@ -1,0 +1,145 @@
+@model Incident
+
+<h2>Επεξεργασία Συμβάντος</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label>Ημερομηνία</label>
+        <input asp-for="Date" type="datetime-local" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Οδός</label>
+        <input asp-for="Street" class="form-control" />
+    </div>
+
+    <div>
+        <label>Αριθμός</label>
+        <input asp-for="Number" class="form-control" />
+    </div>
+
+    <div>
+        <label>Είδος Συμβάντος</label>
+        <select asp-for="EventType" class="form-control">
+            <option value="Κλοπή / Διάρρηξη">Κλοπή / Διάρρηξη</option>
+            <option value="Ληστεία">Ληστεία</option>
+            <option value="Βανδαλισμός / Φθορές">Βανδαλισμός / Φθορές</option>
+            <option value="Σωματική Βλάβη / Συμπλοκή">Σωματική Βλάβη / Συμπλοκή</option>
+            <option value="Διατάραξη Κοινής Ησυχίας">Διατάραξη Κοινής Ησυχίας</option>
+            <option value="Ύποπτη Δραστηριότητα">Ύποπτη Δραστηριότητα</option>
+            <option value="Τροχαίο Ατύχημα">Τροχαίο Ατύχημα</option>
+            <option value="Πυρκαγιά">Πυρκαγιά</option>
+            <option value="Πλημμύρα / Φυσική Καταστροφή">Πλημμύρα / Φυσική Καταστροφή</option>
+            <option value="Υγειονομικό Περιστατικό / Πρώτες Βοήθειες">Υγειονομικό Περιστατικό / Πρώτες Βοήθειες</option>
+            <option value="Άλλο">Άλλο</option>
+        </select>
+        <span asp-validation-for="EventType" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Αστυνομικό Τμήμα</label>
+        <input asp-for="PoliceDepartment" class="form-control" />
+    </div>
+
+    <div>
+        <label>Γεωγραφικό Πλάτος</label>
+        <input asp-for="Latitude" id="Latitude" class="form-control" readonly />
+    </div>
+
+    <div>
+        <label>Γεωγραφικό Μήκος</label>
+        <input asp-for="Longitude" id="Longitude" class="form-control" readonly />
+    </div>
+
+    <br />
+
+    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#mapModal">
+        Επιλογή Τοποθεσίας
+    </button>
+
+    <br /><br />
+
+    <button type="submit" class="btn btn-success">Αποθήκευση</button>
+</form>
+
+<div class="modal" id="mapModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Επιλογή Τοποθεσίας</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-2">
+                <input type="text" id="searchBox" class="form-control" placeholder="Αναζήτηση διεύθυνσης..." />
+                <br />
+                <button class="btn btn-primary" onclick="searchLocation()">Αναζήτηση</button>
+
+                <br /><br />
+
+                <div id="map" style="height:400px;"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        let map;
+        let marker;
+
+        function initMapOnce() {
+            if (map) return;
+
+            map = L.map('map').setView([40.6401, 22.9444], 13);
+
+            L.tileLayer('/map-tiles/{z}/{x}/{y}.png', {
+                attribution: '&copy; Local Offline Maps'
+            }).addTo(map);
+
+            map.on('click', function (e) {
+                if (marker) map.removeLayer(marker);
+
+                marker = L.marker(e.latlng).addTo(map);
+
+                document.getElementById("Latitude").value = e.latlng.lat;
+                document.getElementById("Longitude").value = e.latlng.lng;
+            });
+        }
+
+        function setExistingMarker() {
+            const lat = document.getElementById("Latitude").value;
+            const lon = document.getElementById("Longitude").value;
+
+            if (lat && lon) {
+                const pos = [parseFloat(lat), parseFloat(lon)];
+                map.setView(pos, 15);
+
+                if (marker) map.removeLayer(marker);
+                marker = L.marker(pos).addTo(map);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            initMapOnce();
+
+            const modalEl = document.getElementById('mapModal');
+
+            modalEl.addEventListener('shown.bs.modal', function () {
+                map.invalidateSize();
+                setExistingMarker();
+            });
+
+        });
+    </script>
+}
