@@ -1,4 +1,4 @@
-# Kartes - Emergency Incident Response & GIS Mapping Platform
+# Emergency Incident Response & GIS Mapping Platform
 
 A modern, full-stack enterprise incident management system combining a C# WPF desktop control room dashboard, a robust ASP.NET Core Web API, and a custom offline geocoding engine with dynamic path routing.
 
