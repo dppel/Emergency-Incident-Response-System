@@ -129,7 +129,8 @@ using (var scope = app.Services.CreateScope())
 
 app.MapGet("/map-tiles/{z}/{x}/{y}.png", (int z, int x, int y) =>
 {
-    string tilePath = System.IO.Path.Combine(@"C:\Users\dppel\Desktop\map\trbnett map\Map\WebMap\1\32\cache", z.ToString(), x.ToString(), $"{y}.png");
+    string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    string tilePath = System.IO.Path.Combine(userProfile, @"Desktop\map\trbnett map\Map\WebMap\1\32\cache", z.ToString(), x.ToString(), $"{y}.png");
     if (System.IO.File.Exists(tilePath))
     {
         return Results.File(tilePath, "image/png");
